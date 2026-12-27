@@ -1,0 +1,47 @@
+{
+  "source": "Dreamvalian's Place UI Kit, Figma review 2026-12-21. Tokens: inset #0a5c7a, accent #ffd700, surface-raised #0fa9e3, text #ffffff, disabled #2b5a73, bad #ff0000. Buttons 160x44.",
+  "targets": [
+    {
+      "heightPx": 44,
+      "name": "Primary button",
+      "widthPx": 160
+    },
+    {
+      "heightPx": 44,
+      "name": "Secondary button",
+      "widthPx": 160
+    },
+    {
+      "heightPx": 44,
+      "name": "Destructive button",
+      "widthPx": 160
+    },
+    {
+      "heightPx": 44,
+      "name": "Disabled button",
+      "widthPx": 160
+    }
+  ],
+  "text": [
+    {
+      "background": "#ffd700",
+      "foreground": "#0a5c7a",
+      "name": "Primary button"
+    },
+    {
+      "background": "#0fa9e3",
+      "foreground": "#ffffff",
+      "name": "Secondary button"
+    },
+    {
+      "background": "#ff0000",
+      "foreground": "#0a5c7a",
+      "name": "Destructive button"
+    },
+    {
+      "background": "#2b5a73",
+      "foreground": "#a9dcf5",
+      "name": "Disabled button"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "redline",
+        "auditor"
+      ],
+      "front_man": "auditor",
+      "network": "redline",
+      "url": "redline"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

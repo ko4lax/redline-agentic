@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Redline, measured WCAG audits other agents can call</title>
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+    <style>
+      :root { --ink: #1a1214; --paper: #fff8f2; --red: #9a1b1e; }
+      body { margin: 0 auto; max-width: 880px; padding: 24px 16px 64px;
+        font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+      h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 8px; }
+      h2 { font-size: 1.3rem; margin: 32px 0 8px; }
+      .lede { font-size: 1.1rem; max-width: 62ch; }
+      button { min-height: 44px; min-width: 44px; padding: 10px 18px; font: inherit;
+        border: 2px solid var(--ink); border-radius: 8px; background: var(--red);
+        color: #ffffff; cursor: pointer; }
+      button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      .fixture { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+      .fixture span { display: inline-flex; align-items: center; justify-content: center;
+        width: 160px; height: 44px; border-radius: 8px; font-weight: 600; }
+      #findings li { margin: 8px 0; }
+      label { display: block; margin: 12px 0 4px; font-weight: 600; }
+      input[type="color"] { width: 72px; height: 44px; padding: 2px; }
+      .row { display: flex; flex-wrap: wrap; gap: 20px; align-items: end; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Redline</h1>
+      <p class="lede">An accessibility auditor published as an open agent network.
+      It measures contrast against WCAG 2.2 AA, tap targets against 44px,
+      heading order, alt text, and input labels. Every finding carries the
+      measured value, the standard, and the fix. Checks are deterministic
+      code, the agent layer routes and explains.</p>
+    </header>
+    <main>
+      <section aria-labelledby="fixture-heading">
+        <h2 id="fixture-heading">The fixture, measured by hand first</h2>
+        <p>These four buttons come from a real UI kit review. Two fail.
+        Redline must flag exactly those two, at 1.86:1 and 2.69:1.</p>
+        <div class="fixture" aria-hidden="true">
+          <span style="background:#ffd700;color:#0a5c7a">Primary</span>
+          <span style="background:#0fa9e3;color:#ffffff">Secondary</span>
+          <span style="background:#ff0000;color:#0a5c7a">Destructive</span>
+          <span style="background:#2b5a73;color:#a9dcf5">Disabled</span>
+        </div>
+        <button id="run-fixture" type="button">Run fixture audit</button>
+        <p id="summary" role="status"></p>
+        <ul id="findings"></ul>
+      </section>
+      <section aria-labelledby="custom-heading">
+        <h2 id="custom-heading">Check your own colors</h2>
+        <div class="row">
+          <div>
+            <label for="fg">Text color</label>
+            <input id="fg" type="color" value="#ffffff">
+          </div>
+          <div>
+            <label for="bg">Background color</label>
+            <input id="bg" type="color" value="#0fa9e3">
+          </div>
+          <button id="run-custom" type="button">Check contrast</button>
+        </div>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Redline</h2>
+        <p>Ask for an audit in plain language, or let your own agent call
+        this network. Peer sites get the same three measured checks through
+        the bridge.</p>
+        <p class="assistant-note">Your messages and this page's data go to the
+        LLM provider you choose in the settings below.</p>
+        <p id="assistant-status" role="status">Connecting the assistant. If
+        this message stays, the assistant could not load. The audit above
+        still works.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
